@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Disaster Management System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #d62828;
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+    }
+    nav a {
+      margin: 0 1rem;
+      color: #fff;
+      text-decoration: none;
+    }
+    section {
+      padding: 2rem;
+      border-bottom: 1px solid #ccc;
+    }
+    .map-placeholder {
+      background-color: #eee;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: #333;
+    }
+    form input, form textarea {
+      display: block;
+      margin: 0.5rem 0;
+      padding: 0.5rem;
+      width: 100%;
+      max-width: 400px;
+    }
+    button {
+      background-color: #003049;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #eee;
+    }
+    #alert-list p {
+      background: #fff3cd;
+      padding: 0.5rem;
+      border-left: 5px solid #ffa502;
+      margin-bottom: 0.5rem;
+    }
+    @media (max-width: 600px) {
+      nav a {
+        display: block;
+        margin: 0.5rem 0;
+      }
+      form input, form textarea, button {
+        width: 100% !important;
+      }
+      .map-placeholder, #map {
+        height: 200px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Disaster Management System</h1>
+    <nav>
+      <a href="#alerts">Alerts</a>
+      <a href="#contacts">Contacts</a>
+      <a href="#map">Map</a>
+      <a href="#help">Request Help</a>
+    </nav>
+  </header>
+
+  <section id="alerts">
+    <h2>Latest Disaster Alerts</h2>
+    <div id="alert-list">Loading alerts...</div>
+  </section>
+
+  <section id="contacts">
+    <h2>Emergency Contacts</h2>
+    <ul>
+      <li>🚒 Fire Department: <strong>101</strong></li>
+      <li>🚓 Police: <strong>100</strong></li>
+      <li>🚑 Ambulance: <strong>102</strong></li>
+      <li>📞 NDMA Helpline: <strong>1078</strong></li>
+    </ul>
+  </section>
+
+  <section id="map">
+    <h2>Disaster Zone Map</h2>
+    <div class="map-placeholder">Map will be available soon...</div>
+  </section>
+
+  <section id="help">
+    <h2>Request Emergency Help</h2>
+    <form id="helpForm">
+      <input type="text" id="name" placeholder="Your Name" required />
+      <input type="text" id="location" placeholder="Location" required />
+      <textarea id="issue" placeholder="Describe the issue" required></textarea>
+      <button type="submit">Submit Request</button>
+    </form>
+    <p id="form-status"></p>
+  </section>
+
+  <footer>
+    <p>© 2025 Disaster Management System | Stay Safe</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const alerts = [
+        "🌧️ Heavy rainfall alert in Mumbai.",
+        "🔥 Forest fire warning near Nashik.",
+        "🌪️ Cyclone approaching Odisha coastline."
+      ];
+      const alertList = document.getElementById("alert-list");
+      alertList.innerHTML = alerts.map(alert => `<p>${alert}</p>`).join("");
+
+      const helpForm = document.getElementById("helpForm");
+      helpForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const name = document.getElementById("name").value;
+        const location = document.getElementById("location").value;
+        const issue = document.getElementById("issue").value;
+
+        if (name && location && issue) {
+          document.getElementById("form-status").textContent =
+            "✅ Your help request has been submitted. Authorities will contact you soon.";
+          helpForm.reset();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
